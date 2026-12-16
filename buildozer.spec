@@ -32,7 +32,16 @@ fullscreen = 0
 
 # 联网查询手机号归属地需要网络权限；保存文件到 Download 需要存储权限（安卓 10 以下）
 android.permissions = INTERNET, WRITE_EXTERNAL_STORAGE
+
+# 自动同意安卓 SDK 许可（云端打包需要，否则会卡在等待输入）
 android.accept_sdk_license = True
+
+# 使用 python-for-android 的 develop 分支（默认 master 版本目前打包会失败）
+p4a.branch = develop
+
+# develop 分支需要安卓 API 36 和 NDK 29
+android.api = 36
+android.ndk = 29
 
 [buildozer]
 
