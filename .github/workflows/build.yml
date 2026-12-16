@@ -39,6 +39,25 @@ jobs:
           python -m pip install --upgrade pip
           pip install buildozer
 
+      - name: Patch buildozer build-tools selection
+        run: |
+          python - <<'EOF'
+          import pathlib
+          import buildozer.targets.android as module
+          path = pathlib.Path(module.__file__)
+          text = path.read_text()
+          old = "            version = package_name.split(';')[1]\n\n            build_tools_versions.append(parse(version))"
+          new = (
+              "            version = package_name.split(';')[1]\n"
+              "            if not version.replace('.', '').isdigit():\n"
+              "                continue\n\n"
+              "            build_tools_versions.append(parse(version))"
+          )
+          assert old in text, 'patch point not found'
+          path.write_text(text.replace(old, new, 1))
+          print('patched', path)
+          EOF
+
       - name: Download Chinese font
         run: |
           mkdir -p fonts
