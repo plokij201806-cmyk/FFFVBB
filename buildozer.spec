@@ -9,6 +9,7 @@ requirements = python3,kivy,pyjnius,android
 orientation = portrait
 fullscreen = 0
 
+android.sdk_path = /usr/local/lib/android/sdk
 android.build_tools_version = 35.0.0
 android.accept_sdk_license = True
 
