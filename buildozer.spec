@@ -9,11 +9,8 @@ requirements = python3,kivy,pyjnius,android
 orientation = portrait
 fullscreen = 0
 
-# 指定稳定版 build-tools，并跳过自动更新（防止去找不存在的 38.0.0rc1）
+# 使用稳定版 build-tools，不再跳过更新，让前置步骤能装好并被找到
 android.build_tools_version = 35.0.0
-android.skip_update = True
-
-# 自动接受安卓许可
 android.accept_sdk_license = True
 
 [buildozer]
