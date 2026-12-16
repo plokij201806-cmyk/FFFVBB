@@ -9,7 +9,6 @@ requirements = python3,kivy,pyjnius,android
 orientation = portrait
 fullscreen = 0
 
-# 使用稳定版 build-tools，不再跳过更新，让前置步骤能装好并被找到
 android.build_tools_version = 35.0.0
 android.accept_sdk_license = True
 
